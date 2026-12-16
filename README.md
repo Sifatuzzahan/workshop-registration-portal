@@ -1,6 +1,6 @@
 # Workshop Registration Portal
 
-**Name:** SIFATUZZAHAN
+**A project by:** SIFATUZZAHAN
 
 ## About the project
 
