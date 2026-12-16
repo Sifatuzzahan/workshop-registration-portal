@@ -1,0 +1,25 @@
+{% extends "workshops/base.html" %}
+{% block title %}Check status &middot; Workshop Portal{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Check registration status</h1>
+  <p class="muted">Enter the registration ID you received after applying. Upper or lower case both work.</p>
+  <form method="post" action="{% url 'workshops:registration_status' %}" novalidate>
+    {% csrf_token %}
+    {% include "workshops/_field.html" with field=form.reference %}
+    <button type="submit" class="btn">Check status</button>
+  </form>
+</section>
+
+{% if registration %}
+<section class="panel narrow result">
+  <h2>Registration found</h2>
+  <dl class="details">
+    <div><dt>Registration ID</dt><dd>{{ registration.registration_id }}</dd></div>
+    <div><dt>Workshop</dt><dd>{{ registration.workshop.title }}</dd></div>
+    <div><dt>Status</dt><dd><span class="badge badge-{{ registration.status|lower }}">{{ registration.get_status_display }}</span></dd></div>
+    <div><dt>Submitted</dt><dd>{{ registration.submitted_at|date:"j F Y, g:i A" }}</dd></div>
+  </dl>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "workshops/base.html" %}
+{% block title %}Page not found &middot; Workshop Portal{% endblock %}
+{% block content %}
+<section class="panel narrow center">
+  <h1>Page not found</h1>
+  <p>Sorry, we couldn&rsquo;t find the page you were looking for.</p>
+  <a class="btn" href="{% url 'workshops:workshop_list' %}">Back to workshops</a>
+</section>
+{% endblock %}

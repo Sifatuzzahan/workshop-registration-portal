@@ -1,0 +1,63 @@
+{% extends "workshops/base.html" %}
+{% block title %}Workshops &middot; Workshop Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Learn something new</h1>
+  <p>Browse our upcoming workshops, apply online, and track your registration with your reference ID.</p>
+  <div class="hero-actions">
+    <a class="btn" href="{% url 'workshops:register' %}">Register for a workshop</a>
+    <a class="btn btn-ghost" href="{% url 'workshops:registration_status' %}">Check registration status</a>
+  </div>
+</section>
+
+<form class="search-form" method="get" action="{% url 'workshops:workshop_list' %}">
+  <label class="sr-only" for="q">Search workshops</label>
+  <input type="search" id="q" name="q" value="{{ q }}" placeholder="Search by title or code, e.g. python or PY101">
+  <button type="submit" class="btn">Search</button>
+  <a class="btn btn-ghost" href="{% url 'workshops:workshop_list' %}">All workshops</a>
+</form>
+
+{% if q %}
+  <p class="result-note">{{ paginator.count }} result{{ paginator.count|pluralize }} for &ldquo;{{ q }}&rdquo;</p>
+{% endif %}
+
+{% if page_obj.object_list %}
+  <ul class="workshop-list">
+    {% for workshop in page_obj %}
+    <li class="card">
+      <div class="card-top">
+        <span class="code">{{ workshop.code }}</span>
+        {% if workshop.registration_open %}
+          <span class="badge badge-open">Registration open</span>
+        {% else %}
+          <span class="badge badge-closed">Registration closed</span>
+        {% endif %}
+      </div>
+      <h2><a href="{% url 'workshops:workshop_detail' workshop.pk %}">{{ workshop.title }}</a></h2>
+      <p class="meta">{{ workshop.scheduled_date|date:"j F Y" }} &middot; {{ workshop.venue }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <nav class="pagination" aria-label="Pagination">
+    {% if page_obj.has_previous %}
+      <a class="btn btn-ghost" href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">&laquo; Previous</a>
+    {% endif %}
+    <span class="page-info">Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a class="btn btn-ghost" href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next &raquo;</a>
+    {% endif %}
+  </nav>
+{% else %}
+  <div class="empty">
+    {% if q %}
+      <h2>No workshops found</h2>
+      <p>Nothing matched &ldquo;{{ q }}&rdquo;. Try a different title or workshop code.</p>
+      <a class="btn" href="{% url 'workshops:workshop_list' %}">View all workshops</a>
+    {% else %}
+      <h2>No workshops yet</h2>
+      <p>Please check back soon.</p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

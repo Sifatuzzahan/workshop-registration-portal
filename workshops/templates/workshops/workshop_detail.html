@@ -1,0 +1,31 @@
+{% extends "workshops/base.html" %}
+{% block title %}{{ workshop.title }} &middot; Workshop Portal{% endblock %}
+{% block content %}
+<p class="back"><a href="{% url 'workshops:workshop_list' %}">&larr; All workshops</a></p>
+<article class="panel">
+  <div class="card-top">
+    <span class="code">{{ workshop.code }}</span>
+    {% if workshop.registration_open %}
+      <span class="badge badge-open">Registration open</span>
+    {% else %}
+      <span class="badge badge-closed">Registration closed</span>
+    {% endif %}
+  </div>
+  <h1>{{ workshop.title }}</h1>
+  <dl class="details">
+    <div><dt>Workshop code</dt><dd>{{ workshop.code }}</dd></div>
+    <div><dt>Duration</dt><dd>{{ workshop.duration }}</dd></div>
+    <div><dt>Venue</dt><dd>{{ workshop.venue }}</dd></div>
+    <div><dt>Scheduled date</dt><dd>{{ workshop.scheduled_date|date:"j F Y" }}</dd></div>
+    <div><dt>Registration</dt><dd>{% if workshop.registration_open %}Open{% else %}Closed{% endif %}</dd></div>
+  </dl>
+  <h2>About this workshop</h2>
+  <p class="description">{{ workshop.description|linebreaksbr }}</p>
+
+  {% if workshop.registration_open %}
+    <a class="btn" href="{% url 'workshops:register' %}?workshop={{ workshop.pk }}">Apply for this workshop</a>
+  {% else %}
+    <div class="notice notice-closed">Registration for this workshop is closed. New applications are not being accepted.</div>
+  {% endif %}
+</article>
+{% endblock %}

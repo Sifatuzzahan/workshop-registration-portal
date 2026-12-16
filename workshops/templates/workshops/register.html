@@ -1,0 +1,30 @@
+{% extends "workshops/base.html" %}
+{% block title %}Register &middot; Workshop Portal{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Workshop registration</h1>
+  <p class="muted">Fields marked <span class="req">*</span> are required. No account needed.</p>
+
+  {% if closed_workshop %}
+    <div class="notice notice-closed">Registration for &ldquo;{{ closed_workshop.title }}&rdquo; is closed. You can choose another workshop below.</div>
+  {% endif %}
+
+  {% if not has_open_workshops %}
+    <div class="notice notice-closed">No workshops are open for registration right now. Please check back later.</div>
+  {% else %}
+    {% if form.errors %}
+      <div class="notice notice-error">Please fix the problems below and submit again.</div>
+    {% endif %}
+    <form method="post" action="{% url 'workshops:register' %}" novalidate>
+      {% csrf_token %}
+      {% for error in form.non_field_errors %}<p class="error">{{ error }}</p>{% endfor %}
+      {% include "workshops/_field.html" with field=form.full_name %}
+      {% include "workshops/_field.html" with field=form.email %}
+      {% include "workshops/_field.html" with field=form.phone %}
+      {% include "workshops/_field.html" with field=form.workshop %}
+      {% include "workshops/_field.html" with field=form.message %}
+      <button type="submit" class="btn">Submit registration</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

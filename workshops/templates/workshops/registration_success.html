@@ -1,0 +1,19 @@
+{% extends "workshops/base.html" %}
+{% block title %}Registration received &middot; Workshop Portal{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <div class="notice notice-success">Thank you! Your registration has been received.</div>
+  <h1>Registration confirmation</h1>
+  <p class="ref-label">Your registration ID</p>
+  <p class="ref-id">{{ registration.registration_id }}</p>
+  <dl class="details">
+    <div><dt>Workshop</dt><dd>{{ registration.workshop.title }}</dd></div>
+    <div><dt>Status</dt><dd><span class="badge badge-{{ registration.status|lower }}">{{ registration.get_status_display }}</span></dd></div>
+  </dl>
+  <p><strong>Please save this registration ID.</strong> You will need it to check your registration status later.</p>
+  <div class="hero-actions">
+    <a class="btn" href="{% url 'workshops:registration_status' %}">Check status</a>
+    <a class="btn btn-ghost" href="{% url 'workshops:workshop_list' %}">Back to workshops</a>
+  </div>
+</section>
+{% endblock %}

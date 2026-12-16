@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Workshop Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'workshops/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="{% url 'workshops:workshop_list' %}">Workshop Portal</a>
+      <nav>
+        <a href="{% url 'workshops:workshop_list' %}">Workshops</a>
+        <a href="{% url 'workshops:register' %}">Register</a>
+        <a href="{% url 'workshops:registration_status' %}">Check status</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container">Workshop Portal &middot; Built with Django</div>
+  </footer>
+</body>
+</html>
